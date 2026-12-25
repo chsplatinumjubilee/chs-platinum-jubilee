@@ -1,7 +1,7 @@
 // Edit this file to configure the site. No other frontend file needs changes.
 window.APP_CONFIG = {
   // Paste the Google Apps Script Web App URL here after deployment (see README.md).
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxivQcEB6zGGFDsJUZx8att7ME3B0LHGjhRMr2-WNFF/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxt-SlEqkWr_BQsxAHuSFl8hCO1OEakEeuejtOZqQP3yAdLWTXuSLL63bV0lmOrAetj_w/exec',
 
   SCHOOL_NAME: 'Capital High School, Unit-III, Bhubaneswar',
   EVENT_TITLE: 'Platinum Jubilee Celebration',
