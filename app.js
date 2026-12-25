@@ -158,7 +158,16 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
       });
-      const result = await res.json();
+
+      const responseText = await res.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch (_) {
+        throw new Error(`The server returned HTTP ${res.status}. Recheck the Apps Script deployment access and redeploy it with “Who has access: Anyone”.`);
+      }
+
+      if (!res.ok) throw new Error(result.error || `The server returned HTTP ${res.status}.`);
       if (!result.ok) throw new Error(result.error || 'Registration failed. Please try again.');
 
       $('regId').textContent = result.registrationId;
@@ -172,7 +181,7 @@
       photoData = null;
       photoPreview.hidden = true;
     } catch (err) {
-      showError(err instanceof SyntaxError || err instanceof TypeError
+      showError(err instanceof TypeError
         ? 'Could not reach the server. Please check your internet connection and try again.'
         : err.message);
     } finally {
